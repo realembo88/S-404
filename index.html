@@ -184,6 +184,18 @@
 
   /* Videos */
   .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .vfilter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+  .vfilter button,.vfilter select{background:var(--panel);color:inherit;font:inherit;font-size:12px;
+    border:1px solid var(--line-soft);padding:5px 10px;cursor:pointer}
+  .vfilter button:hover,.vfilter select:hover{border-color:var(--line)}
+  .vfilter button.on{border-color:var(--gold);color:var(--gold)}
+  .vmonat{margin:0 0 10px}
+  .vmonat>summary{cursor:pointer;list-style:none;padding:6px 0;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;opacity:.8}
+  .vmonat>summary::-webkit-details-marker{display:none}
+  .vmonat>summary::before{content:"▸ ";display:inline-block;width:1.1em}
+  .vmonat[open]>summary::before{content:"▾ "}
+  .vmonat>summary .anz{opacity:.6;margin-left:8px}
   .vcard{display:flex;gap:11px;align-items:center;background:var(--panel);border:1px solid var(--line-soft);
          border-left:3px solid var(--red);padding:10px 12px;text-decoration:none;color:inherit}
   .vcard:hover{border-color:var(--line);background:var(--panel2)}
@@ -418,7 +430,8 @@
 
     <div class="sec" id="vidSec" hidden>
       <div class="sec-h"><h2>Videos</h2><span class="rule"></span><span class="hint" id="vidCount"></span></div>
-      <div class="vgrid" id="vidList"></div>
+      <div class="vfilter" id="vidFilter"></div>
+      <div id="vidList"></div>
       <div id="vidOffen"></div>
       <p class="dim" style="font-size:10px;margin:9px 0 0;letter-spacing:.05em">
         Gepflegt in <code>videos.txt</code> im Repository – eine Zeile je Video, Link und Titel.
@@ -1276,26 +1289,63 @@
               title="Video zu diesem Match eintragen" aria-label="Video eintragen">+</button>`;
   }
 
+  const VID_FILTER = { siege:false, map:'' };
+
+  function videoKarte(v){
+    const m = v.match, win = m.place===1;
+    const kills = m.zeilen.reduce((a,z)=>a+z.kills,0);
+    return `<a class="vcard${win?' win':''}" href="https://www.youtube.com/watch?v=${v.vid}"
+               target="_blank" rel="noopener">
+      <span class="vplay" aria-hidden="true">▶</span>
+      <span class="vmeta">
+        <span class="vtitel">${esc(m.map)} · ${win?'Platz 1':'Platz '+m.place}</span>
+        <span class="vsub">${m.ts.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})}
+          · ${esc(v.wer.join(', '))} · ${f(kills)} ${kills===1?'Kill':'Kills'} im Team</span>
+      </span></a>`;
+  }
+
   function renderVideos(){
     if(!VIDEOS.length && !VID_OFFEN.length){ $('vidSec').hidden = true; return; }
     $('vidSec').hidden = false;
-    $('vidCount').textContent = VIDEOS.length
-      ? VIDEOS.length + (VIDEOS.length===1?' Video verknüpft':' Videos verknüpft') : '';
 
-    $('vidList').innerHTML = VIDEOS.length ? VIDEOS
-      .slice().sort((a,b)=>b.match.ts-a.match.ts)
-      .map(v=>{
-        const m = v.match, win = m.place===1;
-        const kills = m.zeilen.reduce((a,z)=>a+z.kills,0);
-        return `<a class="vcard${win?' win':''}" href="https://www.youtube.com/watch?v=${v.vid}"
-                   target="_blank" rel="noopener">
-          <span class="vplay" aria-hidden="true">▶</span>
-          <span class="vmeta">
-            <span class="vtitel">${esc(m.map)} · ${win?'Platz 1':'Platz '+m.place}</span>
-            <span class="vsub">${m.ts.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})}
-              · ${esc(v.wer.join(', '))} · ${f(kills)} ${kills===1?'Kill':'Kills'} im Team</span>
-          </span></a>`;
-      }).join('') : '<p class="dim">Noch keine Videos verknüpft.</p>';
+    // Filterleiste: Nur Siege + Karte
+    const karten = [...new Set(VIDEOS.map(v=>v.match.map))].sort((a,b)=>a.localeCompare(b,'de'));
+    if(VID_FILTER.map && !karten.includes(VID_FILTER.map)) VID_FILTER.map = '';
+    $('vidFilter').innerHTML = VIDEOS.length < 2 ? '' :
+      `<button type="button" id="vfSiege" class="${VID_FILTER.siege?'on':''}"
+         aria-pressed="${VID_FILTER.siege}">Nur Siege</button>
+       <select id="vfKarte" aria-label="Karte filtern">
+         <option value="">Alle Karten</option>
+         ${karten.map(k=>`<option${k===VID_FILTER.map?' selected':''}>${esc(k)}</option>`).join('')}
+       </select>`;
+    const bSiege = $('vfSiege'), sKarte = $('vfKarte');
+    if(bSiege) bSiege.onclick = ()=>{ VID_FILTER.siege = !VID_FILTER.siege; renderVideos(); };
+    if(sKarte) sKarte.onchange = ()=>{ VID_FILTER.map = sKarte.value; renderVideos(); };
+
+    const liste = VIDEOS.filter(v=>(!VID_FILTER.siege || v.match.place===1)
+                                 && (!VID_FILTER.map || v.match.map===VID_FILTER.map))
+                        .sort((a,b)=>b.match.ts-a.match.ts);
+    $('vidCount').textContent = VIDEOS.length
+      ? (liste.length===VIDEOS.length
+          ? VIDEOS.length + (VIDEOS.length===1?' Video verknüpft':' Videos verknüpft')
+          : liste.length + ' von ' + VIDEOS.length + ' Videos') : '';
+
+    // Nach Monat gruppieren, die beiden neuesten Monate aufgeklappt
+    const monate = [];
+    liste.forEach(v=>{
+      const t = v.match.ts, key = t.getFullYear()*100 + t.getMonth();
+      let g = monate[monate.length-1];
+      if(!g || g.key!==key){
+        g = { key, name:t.toLocaleDateString('de-DE',{month:'long',year:'numeric'}), items:[] };
+        monate.push(g);
+      }
+      g.items.push(v);
+    });
+    $('vidList').innerHTML = !VIDEOS.length ? '<p class="dim">Noch keine Videos verknüpft.</p>'
+      : !liste.length ? '<p class="dim">Keine Videos für diesen Filter.</p>'
+      : monate.map((g,i)=>`<details class="vmonat"${i<2?' open':''}>
+          <summary>${esc(g.name)}<span class="anz">${g.items.length}</span></summary>
+          <div class="vgrid">${g.items.map(videoKarte).join('')}</div></details>`).join('');
 
     $('vidOffen').innerHTML = VID_OFFEN.length
       ? `<div class="voffen"><div class="vol">Nicht zugeordnet</div>${VID_OFFEN.map(o=>
@@ -1830,4 +1880,4 @@
 })();
 </script>
 </body>
-</html>
+</html>  
