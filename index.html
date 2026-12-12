@@ -201,6 +201,8 @@
   .vcard:hover{border-color:var(--line);background:var(--panel2)}
   .vcard:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   .vcard.win{border-left-color:var(--gold)}
+  .vcard.einzel{border-left-color:var(--cyan)}
+  .vcard.einzel .vplay{color:var(--cyan)}
   .vplay{font-size:15px;color:var(--red);line-height:1}
   .vcard.win .vplay{color:var(--gold)}
   .vmeta{min-width:0}
@@ -1155,6 +1157,15 @@
           const titel = z.slice(teile[0].length).trim();
           if(!vid){ VID_OFFEN.push({zeile:i+1, titel:z, grund:'keine gültige YouTube-Adresse'}); return; }
           if(!titel){ VID_OFFEN.push({zeile:i+1, titel:z, grund:'kein Titel hinter dem Link'}); return; }
+          const ez = titel.match(/^(\d{4})(\d{2})(\d{2})\s+Einzelszenen\s*[-–—]\s*(.+)$/i);
+          if(ez){
+            const wer = ez[4].split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+            // Zeitpunkt = Ende des Abends, damit es chronologisch hinter die Matches des Tages faellt
+            const ts = new Date(+ez[1], +ez[2]-1, +ez[3], 23, 59, 59);
+            VIDEOS.push({vid, titel, einzel:true, wer,
+                         match:{id:null, ts, place:null, map:null, zeilen:[]}});
+            return;
+          }
           const t2 = titelLesen(titel);
           if(!t2){ VID_OFFEN.push({zeile:i+1, titel, grund:'Titel passt nicht zum Schema'}); return; }
           const tr = matchSuchen(t2);
@@ -1292,6 +1303,15 @@
   const VID_FILTER = { siege:false, map:'' };
 
   function videoKarte(v){
+    if(v.einzel){
+      const d = v.match.ts.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
+      return `<a class="vcard einzel" href="https://www.youtube.com/watch?v=${v.vid}" target="_blank" rel="noopener">
+        <span class="vplay" aria-hidden="true">▶</span>
+        <span class="vmeta">
+          <span class="vtitel">Einzelszenen des Abends</span>
+          <span class="vsub">${d} · ${esc(v.wer.join(', '))} · mehrere Runden</span>
+        </span></a>`;
+    }
     const m = v.match, win = m.place===1;
     const kills = m.zeilen.reduce((a,z)=>a+z.kills,0);
     return `<a class="vcard${win?' win':''}" href="https://www.youtube.com/watch?v=${v.vid}"
@@ -1309,7 +1329,7 @@
     $('vidSec').hidden = false;
 
     // Filterleiste: Nur Siege + Karte
-    const karten = [...new Set(VIDEOS.map(v=>v.match.map))].sort((a,b)=>a.localeCompare(b,'de'));
+    const karten = [...new Set(VIDEOS.map(v=>v.match.map).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
     if(VID_FILTER.map && !karten.includes(VID_FILTER.map)) VID_FILTER.map = '';
     $('vidFilter').innerHTML = VIDEOS.length < 2 ? '' :
       `<button type="button" id="vfSiege" class="${VID_FILTER.siege?'on':''}"
@@ -1880,4 +1900,4 @@
 })();
 </script>
 </body>
-</html>  
+</html>
