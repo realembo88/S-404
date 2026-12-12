@@ -1725,18 +1725,24 @@
   function buildSessions(){
     const byMatch = {};
     ROWS.forEach(r=>{
-      const m = byMatch[r.id] = byMatch[r.id] || {ts:r.ts, place:r.place, kills:0, dmg:0, who:new Set(), mode:r.mode};
+      const m = byMatch[r.id] = byMatch[r.id] || {ts:r.ts, place:r.place, kills:0, dmg:0, who:new Set(), mode:r.mode, bis:r.ts};
       m.kills += r.kills; m.dmg += r.dmg; m.who.add(r.player);
       if(r.ts < m.ts) m.ts = r.ts;
+      // Ende = solange der laengste Clan-Spieler im Match war (sonst Matchdauer)
+      const min = r.surv > 0 ? r.surv : (r.dauer || 0);
+      const ende = new Date(r.ts.getTime() + min*60000);
+      if(ende > m.bis) m.bis = ende;
     });
     const list = Object.values(byMatch).sort((a,b)=>a.ts-b.ts);
     const out = [];
     list.forEach(m=>{
       const last = out[out.length-1];
+      // Pause = Start des naechsten Matches minus Ende des vorherigen
       if(last && m.ts - last.ende <= LUECKE){
-        last.ende = m.ts; last.matches.push(m);
+        if(m.bis > last.ende) last.ende = m.bis;
+        last.matches.push(m);
       } else {
-        out.push({start:m.ts, ende:m.ts, matches:[m]});
+        out.push({start:m.ts, ende:m.bis, matches:[m]});
       }
     });
     return out.map(s=>{
@@ -1754,8 +1760,8 @@
   }
 
   function renderSessions(){
-    const S = buildSessions().filter(s=>s.n>=2).sort((a,b)=>b.start-a.start);
-    if(!S.length){ $('sessions').innerHTML='<p class="dim">Noch keine Session mit mehr als einem Match.</p>';
+    const S = buildSessions().sort((a,b)=>b.start-a.start);
+    if(!S.length){ $('sessions').innerHTML='<p class="dim">Noch keine Session erfasst.</p>';
       $('sessNote').innerHTML='Sobald mehr Abende erfasst sind, steht hier die Auswertung.'; return; }
 
     $('sessions').innerHTML = S.slice(0,12).map(s=>{
@@ -1767,7 +1773,7 @@
             · ${dauer>60?f(dauer/60,1)+' Std':dauer+' Min'} · ${s.who.join(', ')}</div>
         </div>
         <div class="sn">
-          <div><b>${f(s.n)}</b><span>Matches</span></div>
+          <div><b>${f(s.n)}</b><span>${s.n===1?'Match':'Matches'}</span></div>
           <div><b class="${s.wins?'gold':''}">${f(s.wins)}</b><span>Platz 1</span></div>
           <div><b>${f(s.top10)}</b><span>Top 10</span></div>
           <div><b>${f(s.kills)}</b><span>Kills</span></div>
