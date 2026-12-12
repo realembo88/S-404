@@ -333,7 +333,52 @@
     .row{grid-template-columns:44px 1fr;row-gap:8px}
     .nums{grid-column:1/-1;justify-content:space-between;gap:8px}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ---------------------------------------------------------- Animationen */
+  .vthumb{position:relative;flex:none;width:112px;aspect-ratio:16/9;overflow:hidden;background:var(--panel2);
+          display:flex;align-items:center;justify-content:center}
+  .vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease,filter .35s ease;filter:saturate(.85) brightness(.8)}
+  .vthumb .vplay{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+          background:rgba(21,24,15,.72);font-size:11px;padding-left:2px;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+  .vcard:hover .vthumb img{transform:scale(1.07);filter:none}
+  .vcard:hover .vthumb .vplay{transform:scale(1.15);background:var(--red);color:#15180F;box-shadow:0 0 16px rgba(185,74,52,.7)}
+  .vcard.win:hover .vthumb .vplay{background:var(--gold);box-shadow:0 0 16px rgba(232,163,61,.75)}
+  .vcard.einzel:hover .vthumb .vplay{background:var(--cyan);box-shadow:0 0 16px rgba(86,199,214,.7)}
+  .vcard,.row{position:relative;overflow:hidden}
+  .chick{font-style:normal;display:inline-block}
+  .row.neu{box-shadow:inset 0 0 0 1px rgba(86,199,214,.45)}
+  .neubadge{display:inline-block;margin-left:8px;font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:#15180F;background:var(--cyan);padding:1px 5px;vertical-align:2px}
+  @media (prefers-reduced-motion:no-preference){
+    .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+    .rv.in{opacity:1;transform:none}
+    .ri{opacity:0;transform:translateY(10px)}
+    .ri.in{animation:riIn .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+    @keyframes riIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    /* Balken wachsen */
+    .ri.in .zone i,.in .ht i,.in .tcbar i{transform-origin:left;animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0ms) + 120ms)}
+    @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .rv:not(.in) .ht i,.rv:not(.in) .tcbar i,.ri:not(.in) .zone i{transform:scaleX(0)}
+    /* Formkurven zeichnen sich */
+    .in .fsvg path{stroke-dashoffset:0}
+    .fsvg path.zeichnen{animation:zeichnen 1.2s ease-out both}
+    @keyframes zeichnen{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+    .fsvg circle{animation:punkt .4s ease-out both;animation-delay:.9s}
+    @keyframes punkt{from{opacity:0}to{opacity:1}}
+    /* Siege: einmal goldener Schimmer */
+    .ri.in.win::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(105deg,transparent 30%,rgba(232,163,61,.32) 48%,rgba(255,226,160,.38) 50%,transparent 66%);
+      transform:translateX(-110%);animation:schimmer 1.3s ease-out both;animation-delay:calc(var(--d,0ms) + 350ms)}
+    @keyframes schimmer{to{transform:translateX(110%)}}
+    .row.win:hover .chick{animation:wackeln .6s ease-in-out}
+    @keyframes wackeln{0%,100%{transform:rotate(0)}20%{transform:rotate(-18deg) scale(1.15)}40%{transform:rotate(14deg) scale(1.15)}60%{transform:rotate(-9deg)}80%{transform:rotate(5deg)}}
+    /* Neue Matches seit dem letzten Besuch */
+    .row.neu.in{animation:riIn .45s cubic-bezier(.2,.7,.2,1) both,neuPuls 1.4s ease-in-out 3;animation-delay:var(--d,0ms),calc(var(--d,0ms) + 400ms)}
+    @keyframes neuPuls{0%,100%{box-shadow:inset 0 0 0 1px rgba(86,199,214,.45)}50%{box-shadow:inset 0 0 0 2px var(--cyan),0 0 14px rgba(86,199,214,.45)}}
+    /* Kacheln */
+    .cell{transition:background .25s ease}
+    .cell:hover{background:var(--panel2)}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -698,8 +743,8 @@
     $('feed').innerHTML = recent.map(r=>{
       const win = r.place===1;
       const share = Math.max(0,Math.min(1,(r.field-r.place)/Math.max(1,r.field-1)));
-      return `<div class="row ${win?'win':''}">
-        <div class="plc">${win?'🍗':'#'+r.place}<span>${win?'PLATZ 1':'VON '+r.field}</span></div>
+      return `<div class="row ${win?'win':''}" data-ts="${+r.ts}">
+        <div class="plc">${win?'<i class="chick">🍗</i>':'#'+r.place}<span>${win?'PLATZ 1':'VON '+r.field}</span></div>
         <div>
           <div class="who">${r.player}<em>${r.mode?r.mode[0].toUpperCase()+r.mode.slice(1):''} ${r.persp} · ${r.map} · ${r.ts.toLocaleDateString('de-DE')}</em>${videoKnopf(r.id, r.player)}</div>
           <div class="zone"><i style="width:${(share*100).toFixed(1)}%"></i></div>
@@ -1334,7 +1379,7 @@
     if(v.einzel){
       const d = v.match.ts.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
       return `<a class="vcard einzel" href="https://www.youtube.com/watch?v=${v.vid}" target="_blank" rel="noopener">
-        <span class="vplay" aria-hidden="true">▶</span>
+        <span class="vthumb" aria-hidden="true"><img src="https://i.ytimg.com/vi/${v.vid}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay">▶</span></span>
         <span class="vmeta">
           <span class="vtitel">Einzelszenen des Abends</span>
           <span class="vsub">${d} · ${esc(v.wer.join(', '))} · mehrere Runden</span>
@@ -1344,7 +1389,7 @@
     const kills = m.zeilen.reduce((a,z)=>a+z.kills,0);
     return `<a class="vcard${win?' win':''}" href="https://www.youtube.com/watch?v=${v.vid}"
                target="_blank" rel="noopener">
-      <span class="vplay" aria-hidden="true">▶</span>
+      <span class="vthumb" aria-hidden="true"><img src="https://i.ytimg.com/vi/${v.vid}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay">▶</span></span>
       <span class="vmeta">
         <span class="vtitel">${esc(m.map)} · ${win?'Platz 1':'Platz '+m.place}</span>
         <span class="vsub">${m.ts.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})}
@@ -1962,6 +2007,126 @@
     new MutationObserver(ms=>{ if(ms.some(m=>!nav.contains(m.target))) sync(); })
       .observe(document.body, {subtree:true, attributes:true, attributeFilter:['hidden']});
     sync();
+  })();
+</script>
+<script>
+  // ------------------------------------------------------------ Animationen
+  (function(){
+    const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const content = document.getElementById('content');
+    if(!content) return;
+
+    // 7) Neue Matches seit dem letzten Besuch (nur im eigenen Browser gemerkt)
+    let letzterBesuch = 0;
+    try{
+      letzterBesuch = +localStorage.getItem('s404_letzterBesuch') || 0;
+      localStorage.setItem('s404_letzterBesuch', String(Date.now()));
+    }catch(e){}
+
+    function neuMarkieren(r){
+      r.classList.add('neu');
+      const w = r.querySelector('.who em');
+      if(w && !r.querySelector('.neubadge')) w.insertAdjacentHTML('afterend','<span class="neubadge">NEU</span>');
+    }
+    if(ruhig){   // ohne Bewegung: nur die NEU-Markierung
+      new MutationObserver(()=>{ document.querySelectorAll('#feed .row[data-ts]:not(.neu)').forEach(r=>{
+        if(letzterBesuch && +r.dataset.ts > letzterBesuch) neuMarkieren(r); }); })
+        .observe(content,{childList:true,subtree:true});
+      return;
+    }
+
+    // 2) Abschnitte gleiten herein, 3) Balken wachsen
+    const secIO = new IntersectionObserver(es=>es.forEach(e=>{
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in'); secIO.unobserve(e.target);
+      if(e.target.id==='s-form') kurvenZeichnen();
+    }),{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('#content > .sec, #grid').forEach(el=>{ el.classList.add('rv'); secIO.observe(el); });
+
+    // Einzelne Eintraege (Feed, Videokarten, Tabellenzeilen) gestaffelt
+    const ITEM = '#feed > .row, .vcard, #board tbody tr, #lineups tbody tr, #maps tbody tr, .wcard, .fcard';
+    let stapel = 0, stapelZeit = 0;
+    const itemIO = new IntersectionObserver(es=>{
+      const jetzt = performance.now();
+      if(jetzt - stapelZeit > 120) stapel = 0;
+      stapelZeit = jetzt;
+      es.filter(e=>e.isIntersecting).forEach(e=>{
+        e.target.style.setProperty('--d', Math.min(stapel++,12)*45+'ms');
+        e.target.classList.add('in'); itemIO.unobserve(e.target);
+      });
+    },{rootMargin:'0px 0px -4% 0px'});
+    function neueEintraege(){
+      document.querySelectorAll(ITEM).forEach(el=>{
+        if(el.classList.contains('ri')) return;
+        if(el.children.length<2 && el.tagName==='TR') return;   // Hinweiszeilen
+        el.classList.add('ri'); itemIO.observe(el);
+        if(el.matches('#feed > .row') && letzterBesuch && +el.dataset.ts > letzterBesuch) neuMarkieren(el);
+      });
+      if(document.getElementById('s-form')?.classList.contains('in')) kurvenZeichnen();
+    }
+
+    // Formkurven zeichnen
+    function kurvenZeichnen(){
+      document.querySelectorAll('#formGrid .fsvg path:not(.zeichnen)').forEach(p=>{
+        if(p.getAttribute('stroke-dasharray')) return;   // gestrichelte Mittellinie bleibt
+        const len = Math.ceil(p.getTotalLength ? p.getTotalLength() : 600);
+        p.style.strokeDasharray = len; p.style.setProperty('--len', len); p.classList.add('zeichnen');
+      });
+    }
+
+    // 1) Zahlen zaehlen hoch
+    const zahlRe = /^(\s*)(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d+))?(.*)$/s;
+    function hochzaehlen(el){
+      const tn = [...el.childNodes].find(n=>n.nodeType===3 && n.textContent.trim());
+      if(!tn) return;
+      const m = tn.textContent.match(zahlRe);
+      if(!m || /:/.test(tn.textContent)) return;
+      const dez = m[3] ? m[3].length : 0;
+      const ziel = parseFloat(m[2].replace(/\./g,'') + (dez ? '.'+m[3] : ''));
+      if(!isFinite(ziel) || ziel===0) return;
+      const fmt = v => m[1] + v.toLocaleString('de-DE',{minimumFractionDigits:dez,maximumFractionDigits:dez}) + m[4];
+      const ende = tn.textContent, t0 = performance.now(), dauer = 900;
+      const schritt = t=>{
+        if(tn.textContent !== ende && tn._lauf !== true) return;
+        const x = Math.min(1,(t-t0)/dauer), e = 1-Math.pow(1-x,3);
+        tn._lauf = true; tn.textContent = x<1 ? fmt(ziel*e) : ende; tn._lauf = x<1;
+        if(x<1) requestAnimationFrame(schritt);
+      };
+      requestAnimationFrame(schritt);
+    }
+    let gridStand = '';
+    function kachelnZaehlen(){
+      const g = document.getElementById('grid'); if(!g) return;
+      const stand = g.textContent;
+      if(stand === gridStand) return; gridStand = stand;
+      g.querySelectorAll('.cell .v').forEach(hochzaehlen);
+      const hm = document.getElementById('hM'); if(hm && !hm._gezaehlt){ hm._gezaehlt = true; hochzaehlen(hm); }
+    }
+
+    // 4) Sortieren: Zeilen wandern an ihre neue Position
+    function vorSortieren(th){
+      const tb = th.closest('table'); if(!tb) return;
+      const zeilen = [...tb.querySelectorAll('tbody tr')];
+      const vorher = new Map(zeilen.map(r=>[r, r.getBoundingClientRect().top]));
+      requestAnimationFrame(()=>{
+        zeilen.forEach(r=>{
+          const d = vorher.get(r) - r.getBoundingClientRect().top;
+          if(!d) return;
+          r.style.transition = 'none'; r.style.transform = `translateY(${d}px)`;
+          r.getBoundingClientRect();
+          r.style.transition = 'transform .45s cubic-bezier(.2,.7,.2,1)'; r.style.transform = '';
+        });
+      });
+    }
+    document.addEventListener('click', e=>{ const th = e.target.closest('th.sortable'); if(th) vorSortieren(th); }, true);
+    document.addEventListener('keydown', e=>{ const th = e.target.closest && e.target.closest('th.sortable');
+      if(th && (e.key==='Enter'||e.key===' ')) vorSortieren(th); }, true);
+
+    let geplant = false;
+    new MutationObserver(()=>{ if(geplant) return; geplant = true;
+      requestAnimationFrame(()=>{ geplant = false; neueEintraege(); kachelnZaehlen(); }); })
+      .observe(content,{childList:true,subtree:true});
+    neueEintraege(); kachelnZaehlen();
   })();
 </script>
 </body>
