@@ -51,6 +51,18 @@
   .cell.g .v{color:var(--gold)} .cell.c .v{color:var(--cyan)}
 
   .sec{margin:34px 20px 0}
+  .sec,#grid{scroll-margin-top:52px}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  .snav{position:sticky;top:0;z-index:20;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+        background:rgba(21,24,15,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 14px}
+  .snav::-webkit-scrollbar{display:none}
+  .snav a{flex:none;font-family:var(--disp);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+          color:var(--sand-dim);text-decoration:none;padding:12px 9px 10px;border-bottom:2px solid transparent}
+  .snav a:hover{color:var(--sand)}
+  .snav a.on{color:var(--gold);border-bottom-color:var(--gold)}
+  .snav a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+  .snav a[hidden]{display:none}
+  .snav .snav-top{margin-left:auto;color:var(--muted)}
   .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:11px}
   .sec-h h2{font-size:13px}
   .sec-h .rule{flex:1;height:1px;background:var(--line-soft)}
@@ -325,7 +337,7 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="top">
   <div class="hdr">
     <div>
       <div class="eyebrow" id="stamp">Lade Daten …</div>
@@ -336,6 +348,22 @@
       <span id="neuHinweis" class="neuhint" hidden></span>
     </div>
   </div>
+
+  <nav class="snav" id="snav" aria-label="Seitennavigation" hidden>
+    <a href="#grid">Übersicht</a>
+    <a href="#s-rangliste">Rangliste</a>
+    <a href="#s-aufstellungen">Aufstellungen</a>
+    <a href="#s-rollen">Rollen</a>
+    <a href="#s-titel">Titel</a>
+    <a href="#s-form">Form</a>
+    <a href="#s-sessions">Sessions</a>
+    <a href="#s-uhrzeit">Uhrzeit</a>
+    <a href="#wSec">Waffen</a>
+    <a href="#s-maps">Maps</a>
+    <a href="#vidSec">Videos</a>
+    <a href="#s-feed">Letzte Matches</a>
+    <a href="#top" class="snav-top" aria-label="Nach oben">↑</a>
+  </nav>
 
   <div class="bar" id="filters" hidden>
     <div class="grp" id="fMode"></div>
@@ -350,7 +378,7 @@
   <div id="content" hidden>
     <div class="grid" id="grid"></div>
 
-    <div class="sec">
+    <div class="sec" id="s-rangliste">
       <div class="sec-h"><h2>Rangliste</h2><span class="rule"></span><span class="hint">sortierbar · Zeile anklicken</span></div>
       <div class="tblwrap"><table id="board"><thead><tr>
         <th>Spieler</th><th>Matches</th><th>Platz 1</th><th>Top 10</th><th>Kills</th><th>K/D</th>
@@ -361,7 +389,7 @@
       <div class="detail" id="detail" hidden></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="s-aufstellungen">
       <div class="sec-h"><h2>Aufstellungen</h2><span class="rule"></span><span class="hint">ab 3 gemeinsamen Matches</span></div>
       <div class="tblwrap"><table id="lineups"><thead><tr>
         <th>Team</th><th>Matches</th><th>Platz 1</th><th>Top 10</th><th>Top-10-Quote</th>
@@ -372,7 +400,7 @@
 
 
 
-    <div class="sec">
+    <div class="sec" id="s-rollen">
       <div class="sec-h"><h2>Rollenvorschlag</h2><span class="rule"></span><span class="hint" id="roleBase"></span></div>
       <p class="dim" style="font-size:10px;margin:0 0 9px;letter-spacing:.05em">
         Folgt dem Zeitraum oben. Modus, Perspektive und Spielerauswahl greifen hier nicht –
@@ -380,7 +408,7 @@
       <div class="roles" id="roles"></div>
       <div class="note" id="roleNote"></div>
     </div>
-    <div class="sec">
+    <div class="sec" id="s-titel">
       <div class="sec-h"><h2>Titel des Hauses</h2><span class="rule"></span><span class="hint" id="titleBase"></span></div>
       <p class="dim" style="font-size:10px;margin:0 0 9px;letter-spacing:.05em">
         Folgt dem Zeitraum oben. Modus, Perspektive und Spielerauswahl greifen hier nicht.</p>
@@ -392,19 +420,19 @@
     </div>
 
 
-    <div class="sec">
+    <div class="sec" id="s-form">
       <div class="sec-h"><h2>Formverlauf</h2><span class="rule"></span><span class="hint">je Woche, immer der gesamte Bestand</span></div>
       <div class="plegend" id="formPick"></div>
       <div class="fgrid" id="formGrid"></div>
       <div class="note" id="formNote"></div>
     </div>
-    <div class="sec">
+    <div class="sec" id="s-sessions">
       <div class="sec-h"><h2>Sessions</h2><span class="rule"></span><span class="hint">Pause über 45 Min. trennt den Abend</span></div>
       <div id="sessions"></div>
       <div class="note" id="sessNote"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="s-uhrzeit">
       <div class="sec-h"><h2>Nach Uhrzeit</h2><span class="rule"></span><span class="hint">Top-10-Quote je Zweistundenblock</span></div>
       <div class="hrs" id="hours"></div>
       <div class="note" id="hourNote"></div>
@@ -422,7 +450,7 @@
         Diese Zahlen kommen aus der Waffenmeisterschaft und umfassen die gesamte Laufbahn – sie hängen
         nicht an den Filtern oben und nicht am 14-Tage-Fenster. Werte von vor Patch 18.2 sind eingefroren.</p>
     </div>
-    <div class="sec">
+    <div class="sec" id="s-maps">
       <div class="sec-h"><h2>Maps</h2><span class="rule"></span></div>
       <div class="tblwrap"><table id="maps"><thead><tr>
         <th>Map</th><th>Matches</th><th>Platz 1</th><th>Top-10-Quote</th><th>Kills/Match</th><th>Ø Schaden</th><th>Ø Platz</th>
@@ -439,7 +467,7 @@
         Gepflegt in <code>videos.txt</code> im Repository – eine Zeile je Video, Link und Titel.
         Die Zuordnung läuft über den Titel; passt er auf kein oder mehr als ein Match, bleibt das Video offen stehen.</p>
     </div>
-    <div class="sec">
+    <div class="sec" id="s-feed">
       <div class="sec-h"><h2>Letzte Matches</h2><span class="rule"></span><span class="hint" id="feedN"></span></div>
       <div class="feed" id="feed"></div>
     </div>
@@ -1898,6 +1926,43 @@
     .catch(e=>fail('pubg_matches.csv nicht gefunden',
       'Die Datei muss im selben Ordner liegen wie diese Seite. Beim lokalen Öffnen per Doppelklick blockieren Browser das Laden – dafür einen kleinen Webserver nutzen oder die Seite über GitHub Pages aufrufen.'));
 })();
+</script>
+<script>
+  // Seitennavigation: nur sichtbare Abschnitte anzeigen, aktuellen Abschnitt markieren
+  (function(){
+    const nav = document.getElementById('snav'), content = document.getElementById('content');
+    if(!nav || !content) return;
+    const links = [...nav.querySelectorAll('a:not(.snav-top)')];
+    const ziel = a => document.getElementById(a.getAttribute('href').slice(1));
+    function sync(){
+      if(nav.hidden !== content.hidden) nav.hidden = content.hidden;
+      links.forEach(a=>{ const z = ziel(a), weg = !z || z.hidden || !z.offsetParent;
+        if(a.hidden !== weg) a.hidden = weg; });
+      markieren();
+    }
+    function markieren(){
+      const grenze = nav.offsetHeight + 24; let aktiv = null;
+      links.forEach(a=>{ if(a.hidden) return; const z = ziel(a);
+        if(z.getBoundingClientRect().top - grenze <= 0) aktiv = a; });
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){
+        const sicht = links.filter(a=>!a.hidden); aktiv = sicht[sicht.length-1] || aktiv;
+      }
+      links.forEach(a=>a.classList.toggle('on', a===aktiv));
+      if(aktiv && aktiv.dataset.war!=='1'){
+        links.forEach(a=>a.dataset.war=''); aktiv.dataset.war='1';
+        const l = aktiv.offsetLeft - nav.clientWidth/2 + aktiv.offsetWidth/2;
+        nav.scrollTo({left:l, behavior:'smooth'});
+      }
+    }
+    let warte = false;
+    window.addEventListener('scroll', ()=>{ if(warte) return; warte = true;
+      requestAnimationFrame(()=>{ warte = false; markieren(); }); }, {passive:true});
+    window.addEventListener('resize', sync);
+    // nur auf Aenderungen ausserhalb der Navigation reagieren
+    new MutationObserver(ms=>{ if(ms.some(m=>!nav.contains(m.target))) sync(); })
+      .observe(document.body, {subtree:true, attributes:true, attributeFilter:['hidden']});
+    sync();
+  })();
 </script>
 </body>
 </html>
