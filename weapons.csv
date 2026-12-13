@@ -109,11 +109,11 @@ Lacan123;Armbrust;0;97;0;0;0;0;1;0
 Lacan123;DP-28;0;80;1;1;0;0;2;0
 Lacan123;R45;0;123;0;0;0;0;1;0
 Thalanthyr;Dragunov;34;6083;27;28;0;0;34;0
-Thalanthyr;RPD;31;3662;17;21;0;0;28;0
+Thalanthyr;RPD;31;3709;17;21;0;0;28;0
 Thalanthyr;M16A4;26;3606;23;16;0;0;23;0
 Thalanthyr;M249;26;2806;7;19;0;0;23;0
 Thalanthyr;VSS;26;3729;16;15;0;0;26;0
-Thalanthyr;Kar98k;19;4227;12;16;0;0;25;0
+Thalanthyr;Kar98k;19;4327;13;17;0;0;25;0
 Thalanthyr;SKS;19;2999;20;12;0;0;22;0
 Thalanthyr;ACE32;14;1914;9;7;0;0;14;0
 Thalanthyr;MP5K;14;2498;13;18;0;0;17;0
@@ -154,19 +154,19 @@ Thalanthyr;Mortar;0;30;0;0;0;0;1;0
 Thalanthyr;Panzerfaust;0;16;0;0;0;0;1;0
 Thalanthyr;Sawed-off;0;212;0;2;0;0;2;0
 real_embo;UMP45;464;60073;203;221;0;0;13;2
-real_embo;VSS;388;69442;244;235;0;0;31;2
+real_embo;VSS;389;69635;245;236;0;0;32;2
 real_embo;M249;327;47137;217;213;0;0;92;1
 real_embo;MP5K;276;36592;164;151;0;0;42;1
 real_embo;M24;201;39073;173;120;0;0;65;1
 real_embo;Kar98k;188;39811;193;140;0;0;66;1
-real_embo;M416;173;25861;91;78;0;0;48;1
-real_embo;AUG A3;167;22683;102;76;0;0;74;0
+real_embo;M416;173;25882;91;78;0;0;48;1
+real_embo;AUG A3;168;22783;104;76;0;0;75;0
 real_embo;Granate;119;22503;0;93;0;0;89;0
 real_embo;Mk12;114;25829;116;66;0;0;89;0
 real_embo;Dragunov;108;20788;95;47;0;0;74;0
 real_embo;JS9;92;12076;67;45;0;0;50;0
 real_embo;S12K;87;10135;21;54;0;0;48;0
-real_embo;M16A4;86;14463;63;35;0;0;74;0
+real_embo;M16A4;86;14549;64;35;0;0;74;0
 real_embo;AKM;81;11388;44;53;0;0;57;0
 real_embo;Mini 14;81;19132;80;28;0;0;90;0
 real_embo;RPD;80;11571;48;63;0;0;57;0
