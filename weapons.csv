@@ -1,36 +1,36 @@
 ﻿spieler;waffe;kills;schaden;kopfschuesse;knocks;weitester_knock_m;meiste_knocks_match;level;tier
-Baerli162;Vector;131;15313;91;89;0;0;67;0
+Baerli162;Vector;132;15413;91;90;0;0;67;0
 Baerli162;M416;109;16211;83;91;0;0;63;0
 Baerli162;M16A4;84;16304;74;65;0;0;61;0
-Baerli162;SKS;67;17096;81;74;0;0;72;0
+Baerli162;SKS;68;17196;82;75;0;0;72;0
 Baerli162;AUG A3;59;8192;46;42;0;0;39;0
 Baerli162;AKM;43;6039;28;34;0;0;30;0
 Baerli162;MP5K;39;4959;20;26;0;0;26;0
 Baerli162;ACE32;36;5539;25;31;0;0;28;0
 Baerli162;Mk47 Mutant;34;7845;39;34;0;0;50;0
-Baerli162;VSS;34;5703;16;28;0;0;30;0
-Baerli162;M24;32;7195;35;35;0;0;43;0
+Baerli162;VSS;34;5758;16;28;0;0;30;0
+Baerli162;M24;32;7239;35;35;0;0;43;0
 Baerli162;S1897;30;3485;8;24;0;0;25;0
 Baerli162;Kar98k;27;5535;27;30;0;0;38;0
-Baerli162;S686;25;3261;7;23;0;0;21;0
+Baerli162;S686;26;3394;7;24;0;0;21;0
 Baerli162;UMP45;25;3833;12;19;0;0;21;0
 Baerli162;S12K;24;2552;11;16;0;0;20;0
 Baerli162;FNFal;22;4970;20;22;0;0;32;0
-Baerli162;Mini 14;22;5128;29;27;0;0;30;0
+Baerli162;Mini 14;22;5183;29;27;0;0;30;0
 Baerli162;SCAR-L;22;3241;13;18;0;0;30;0
+Baerli162;Granate;21;3232;0;22;0;0;26;0
 Baerli162;M249;21;2277;13;19;0;0;21;0
+Baerli162;Tommy Gun;21;3038;16;22;0;0;20;0
 Baerli162;Beryl M762;20;3213;12;16;0;0;25;0
 Baerli162;DBS;20;1883;7;11;0;0;18;0
-Baerli162;Granate;20;3140;0;22;0;0;26;0
 Baerli162;Micro UZI;20;2670;25;13;0;0;21;0
-Baerli162;Tommy Gun;19;2811;13;20;0;0;19;0
 Baerli162;Dragunov;15;3375;5;13;0;0;20;0
 Baerli162;Groza;15;1964;8;12;0;0;16;0
 Baerli162;Mk14;15;1543;4;10;0;0;16;0
 Baerli162;Mk12;11;3558;24;16;0;0;28;0
 Baerli162;FAMASG2;10;1232;9;7;0;0;13;0
 Baerli162;L6;10;1389;5;10;0;0;14;0
-Baerli162;RPD;9;1269;8;10;0;0;14;0
+Baerli162;RPD;10;1569;9;13;0;0;15;0
 Baerli162;AWM;8;1694;6;9;0;0;15;0
 Baerli162;P90;7;1453;8;7;0;0;16;0
 Baerli162;G36C;4;740;3;4;0;0;10;0
@@ -52,22 +52,22 @@ Baerli162;Panzerfaust;0;4;0;0;0;0;1;0
 Baerli162;QBZ95;0;370;2;1;0;0;10;0
 Baerli162;Win1894;0;132;0;0;0;0;1;0
 Baerli162;vz61Skorpion;0;150;0;0;0;0;2;0
-Lacan123;UMP45;165;19497;73;126;0;0;67;0
+Lacan123;UMP45;165;19521;73;126;0;0;67;0
 Lacan123;Tommy Gun;128;15330;69;100;0;0;59;0
-Lacan123;M24;125;23681;91;123;0;0;81;0
+Lacan123;M24;126;23761;92;124;0;0;81;0
 Lacan123;M416;109;16155;75;87;0;0;55;0
 Lacan123;AUG A3;88;12279;72;57;0;0;49;0
-Lacan123;Kar98k;78;15779;58;86;0;0;60;0
-Lacan123;VSS;71;12718;54;54;0;0;54;0
+Lacan123;Kar98k;79;15825;59;87;0;0;61;0
+Lacan123;VSS;73;12853;54;56;0;0;55;0
 Lacan123;M16A4;69;10256;42;45;0;0;40;0
 Lacan123;AKM;62;8930;34;49;0;0;36;0
+Lacan123;Vector;60;7234;30;46;0;0;34;0
 Lacan123;S1897;60;7751;13;49;0;0;32;0
-Lacan123;Vector;59;7222;30;45;0;0;34;0
 Lacan123;Dragunov;53;11405;43;46;0;0;48;0
+Lacan123;S686;40;4288;9;27;0;0;24;0
 Lacan123;Sawed-off;40;4052;6;22;0;0;25;0
 Lacan123;MP5K;39;4318;20;29;0;0;25;0
-Lacan123;S686;37;4163;9;25;0;0;23;0
-Lacan123;Micro UZI;37;4226;16;27;0;0;24;0
+Lacan123;Micro UZI;37;4307;16;27;0;0;24;0
 Lacan123;S12K;32;3553;9;24;0;0;21;0
 Lacan123;Granate;30;5029;0;34;0;0;33;0
 Lacan123;ACE32;25;4325;17;18;0;0;22;0
@@ -113,11 +113,11 @@ Thalanthyr;Dragunov;34;6124;27;28;0;0;34;0
 Thalanthyr;RPD;33;3889;18;23;0;0;29;0
 Thalanthyr;M249;29;3224;10;23;0;0;25;0
 Thalanthyr;M16A4;26;3793;24;16;0;0;23;0
-Thalanthyr;VSS;26;3889;17;15;0;0;26;0
+Thalanthyr;VSS;26;4053;19;15;0;0;27;0
 Thalanthyr;Kar98k;20;4532;13;19;0;0;26;0
 Thalanthyr;SKS;19;2999;20;12;0;0;22;0
-Thalanthyr;MP5K;15;2627;13;18;0;0;17;0
-Thalanthyr;Micro UZI;15;1810;7;14;0;0;14;0
+Thalanthyr;Micro UZI;17;2100;8;16;0;0;16;0
+Thalanthyr;MP5K;15;2804;14;20;0;0;18;0
 Thalanthyr;ACE32;14;1914;9;7;0;0;14;0
 Thalanthyr;AKM;13;2219;8;9;0;0;15;0
 Thalanthyr;AUG A3;13;2030;6;9;0;0;14;0
@@ -131,7 +131,7 @@ Thalanthyr;L6;8;953;3;7;0;0;11;0
 Thalanthyr;Vector;8;1055;4;8;0;0;10;0
 Thalanthyr;Beryl M762;7;871;5;5;0;0;10;0
 Thalanthyr;S1897;5;584;2;5;0;0;6;0
-Thalanthyr;Mk12;4;1290;11;2;0;0;13;0
+Thalanthyr;Mk12;4;1451;13;2;0;0;14;0
 Thalanthyr;SCAR-L;4;765;4;4;0;0;7;0
 Thalanthyr;Mini 14;3;512;0;1;0;0;6;0
 Thalanthyr;Mk47 Mutant;3;265;1;2;0;0;4;0
@@ -139,6 +139,7 @@ Thalanthyr;S12K;2;162;0;2;0;0;2;0
 Thalanthyr;Sawed-off;2;412;1;4;0;0;4;0
 Thalanthyr;Armbrust;1;100;0;0;0;0;2;0
 Thalanthyr;G36C;1;118;0;1;0;0;1;0
+Thalanthyr;Groza;1;160;0;0;0;0;2;0
 Thalanthyr;MG3;1;189;2;0;0;0;4;0
 Thalanthyr;Mk14;1;151;1;0;0;0;2;0
 Thalanthyr;Molotow;1;303;0;0;0;0;4;0
@@ -149,27 +150,26 @@ Thalanthyr;S686;0;30;1;0;0;0;1;0
 Thalanthyr;BluezoneGrenade;0;70;0;0;0;0;1;0
 Thalanthyr;DBS;0;139;0;1;0;0;1;0
 Thalanthyr;FAMASG2;0;251;0;0;0;0;2;0
-Thalanthyr;Groza;0;72;0;0;0;0;1;0
 Thalanthyr;K2;0;73;0;0;0;0;1;0
 Thalanthyr;P92;0;17;0;0;0;0;1;0
 Thalanthyr;Mortar;0;30;0;0;0;0;1;0
 Thalanthyr;Panzerfaust;0;16;0;0;0;0;1;0
-real_embo;UMP45;471;60787;205;225;0;0;17;2
-real_embo;VSS;398;71543;248;244;0;0;38;2
-real_embo;M249;341;48666;227;220;0;0;97;1
-real_embo;MP5K;277;36915;165;152;0;0;43;1
+real_embo;UMP45;471;60848;205;225;0;0;17;2
+real_embo;VSS;399;71720;249;246;0;0;38;2
+real_embo;M249;341;48731;227;220;0;0;97;1
+real_embo;MP5K;277;36977;166;152;0;0;43;1
 real_embo;M24;204;39710;176;122;0;0;67;1
 real_embo;Kar98k;195;40740;198;145;0;0;69;1
 real_embo;M416;174;26117;92;78;0;0;49;1
-real_embo;AUG A3;169;23100;104;78;0;0;75;0
+real_embo;AUG A3;171;23276;105;80;0;0;75;0
 real_embo;Granate;119;22834;0;94;0;0;90;0
 real_embo;Mk12;115;26266;119;68;0;0;90;0
 real_embo;Dragunov;108;20825;95;47;0;0;74;0
 real_embo;JS9;92;12076;67;45;0;0;50;0
+real_embo;RPD;88;12670;55;71;0;0;61;0
 real_embo;S12K;88;10235;21;54;0;0;48;0
-real_embo;RPD;87;12618;55;70;0;0;61;0
 real_embo;M16A4;86;14598;64;35;0;0;74;0
-real_embo;Mini 14;82;19449;81;29;0;0;91;0
+real_embo;Mini 14;83;19522;82;30;0;0;91;0
 real_embo;AKM;81;11488;45;54;0;0;57;0
 real_embo;Tommy Gun;76;10111;36;42;0;0;44;0
 real_embo;SCAR-L;70;8229;30;21;0;0;83;0
@@ -189,8 +189,8 @@ real_embo;PP-19 Bizon;36;3981;8;15;0;0;37;0
 real_embo;Micro UZI;32;3999;27;18;0;0;33;0
 real_embo;AWM;31;5719;21;23;0;0;41;0
 real_embo;S686;27;3634;7;13;0;0;25;0
+real_embo;MG3;23;2975;12;8;0;0;33;0
 real_embo;Mk14;23;3497;14;9;0;0;33;0
-real_embo;MG3;21;2609;11;8;0;0;32;0
 real_embo;QBZ95;18;2417;6;11;0;0;25;0
 real_embo;L6;17;3743;13;20;0;0;25;0
 real_embo;Molotow;17;3277;0;10;0;0;25;0
@@ -204,7 +204,7 @@ real_embo;K2;7;1205;5;3;0;0;23;0
 real_embo;P1911;7;1428;3;1;0;0;25;0
 real_embo;P90;7;1830;8;8;0;0;20;0
 real_embo;OriginS12;6;1146;3;5;0;0;10;0
-real_embo;BluezoneGrenade;5;1299;0;4;0;0;13;0
+real_embo;BluezoneGrenade;5;1359;0;4;0;0;14;0
 real_embo;Win1894;5;1297;7;3;0;0;23;0
 real_embo;C4;3;510;0;2;0;0;8;0
 real_embo;DP-28;3;417;1;1;0;0;23;0
